@@ -18,8 +18,14 @@ For now, the project has the following limitations
 This project was made for graduate researchers with some level of python programming knowledge.
 ## Scenarios
 ### Positive Scenario 1
-A researcher, within the <text>target audience(#targetaudience)</text>
+A researcher, within the target audience, needs to understand how many tokens there will be in some place in the Petri Network after N steps, given a random rule for firing (each possible transition is equiprobable). The researcher must bu able to extract from the simulation the tokens at each place at each step and the firing sequence to create some charts to help illustrate the findings.
 
+### Positive Scenario 2 (In Progress - needs to add the possibility of creating a custom step)
+A researcher, within the target audience, has a model that is much easier to understand within the OPN framework and would be easy to achieve if only he could implement a custom firing rule.
+
+### Negative Scenario 1
+
+### Negative Scenario 2
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
