@@ -14,8 +14,12 @@ For now, the project has the following limitations
 * Qualitative analysis not implemented
 * Rendering of the simulation no implemented
 * It is easy now to add new network types, but it currently lacks better practice regarding OOP patterns
-## Target Audience
+## Target Audience<a name="targetaudience"></a>
 This project was made for graduate researchers with some level of python programming knowledge.
+## Scenarios
+### Positive Scenario 1
+A researcher, within the target audience(#targetaudience)
+
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
