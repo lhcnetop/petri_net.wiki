@@ -18,7 +18,7 @@ For now, the project has the following limitations
 This project was made for graduate researchers with some level of python programming knowledge.
 ## Scenarios
 ### Positive Scenario 1
-A researcher, within the target audience(#targetaudience)
+A researcher, within the <text>target audience(#targetaudience)</text>
 
 
 # References
