@@ -9,7 +9,7 @@ One feature that I sought to implement and wasn't needed per se, was the convert
 * High test coverage: made with testing at each step, not TDD necessarily, but with tests made as part of the dev process, rather than as an afterthought
 * Extensibility of network types: as well as OPNs, many other types of Petri Networks can be easily converted to plain PNs, this should be easy to do.
 * Extensibility of firing rules: to simulate the Petri Network, it is necessary to add some dynamic, either a predefined firing sequence or some rule for choosing the next transition, this should be easy to do as well.
-### Limitations
+### Current limitations
 For now, the project has the following limitations
 * Qualitative analysis not implemented
 * Rendering of the simulation no implemented
