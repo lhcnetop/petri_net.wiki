@@ -94,3 +94,15 @@ The consistency of the definitions are checked right away in the constructor met
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
 2.  <a name="objectpetrinets"></a>Valk, Rüdiger. (2004). <a href="https://www.researchgate.net/publication/225899646_Object_Petri_Nets">Object Petri Nets</a>. 10.1007/978-3-540-27755-2_23. 
+
+# Anotações reunião de orientação
+'Adicionar rede de petri no publico alvo
+Scnearios: colocar usuarios na trilha de pensamento
+Cenario negativo de uso em larga escala
+Cenario negativo: querer mexer direto no dict dos places
+Contar que todo place precisa começar com p_ e t_
+2 tipos de usuarios: pesquisador e dev que vai querer extender o software
+Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. Nessa linha, colocar a filosoia de programação como uma seçao.
+Adicionar guia para extender o código. Adicionar referencaias no guia para o scenario de mrna
+Adicionar seçãoi para quem quer extender o código
+Adicionar info de que a OPN é simplesmente adaptada'
