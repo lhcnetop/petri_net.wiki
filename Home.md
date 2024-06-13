@@ -15,7 +15,7 @@ For now, the project has the following limitations
 * Rendering of the simulation not implemented
 * It is easy enough now to add new network types, but it currently lacks better practice regarding OOP patterns
 ## Target Audience<a name="targetaudience"></a>
-This project was made for graduate researchers with some level of python programming knowledge.
+This project was made for graduate researchers with a beginner to intermediate level of python programming knowledge.
 ## Scenarios
 
 ### Positive Scenario 1
