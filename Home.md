@@ -18,20 +18,18 @@ For now, the project has the following limitations
 * The current code did not overly concerned itself with efficiency. Therefore, it is not aimed at very large simulations, though it can run reasonably well for networks with hundreds of places and transitions for thousands of steps.
 
 ## Target Audience<a name="targetaudience"></a>
-This project was made for graduate researchers with a beginner to intermediate level of python programming knowledge.
-## Scenarios
+This project was made for graduate researchers that use or need to use Petri Networks as a modelling framework for their work. It is assumed the researcher has a beginner to intermediate skill level in python programming.
 
+## Scenarios
 ### Positive Scenario 1
 We start with the scenario that gave rise to this project. A researcher in bioinformatics is tasked with finding differences in the modelling of mRNA translation as a single reactions vs. a more realistic model separating the initiation, elongation and termination steps, and also as modelling the elongation separating the aminoacylation reactions rather than a single step adding all aminoacids. He already showed that there are possible differences, but given different dynamics these differences may be irrelevant. So he needs to actually simulate these processes given some dynamic, he chooses a simple, yet reasonable random dynamic, such that each reaction/transition that is valid (that is, has the necessary reactants in enough quantity) fires with the same probability. The researcher needs a library that, given a easy to produce description of the network, can simulate it many times with the random firing rule, also, the code must allow for data collection so the findings can be illustrated by charts and statistics. Obviously the code must adhere to the PNet definitions of valid transitions and respect the allowed dynamics in the Petri Network framework.
 
 ### Positive Scenario 2
-A researcher, within the target audience, needs to understand how many tokens there will be in some place in the Petri Network after N steps, given a random rule for firing (each valid transition is equiprobable). The researcher must be able to extract from the simulation the tokens at each place at each step and the firing sequence to create some charts to help illustrate the findings.
+A researcher in software architecture, modeled a software architecture using microservices and a [coreography](https://camunda.com/blog/2023/02/orchestration-vs-choreography/) pattern for processing information with complex workflows. Knowing of Petri Nets and seeing that the information could be grouped into packets and therefore could be modeled with tokens, he decided to use Petri Nets as a modelling framework to analyze the information flow. On of the main objectives for this modelling is to know which transitions will fire more often as it will tell which microservices will be run the most and therefore it will give a hint to where to focus an optimization effort. The data stores will represent places, the transitions will be processing activities and the firing sequence will be random as the latencies are not controlled and irrelevant for the analysis, also the events are only interdependent by the definitions of the transitions. In this scenario, the researcher could come up with a json to represent the places and transitions, input it into this project and run a simulation. After that the researcher could retrieve the firing sequence and count which transitions were fired more often.
 
-### Positive Scenario 3 (In Progress - needs to add the possibility of creating a custom step)
-A researcher, within the target audience, has a model that is much easier to understand within the OPN framework and would be easy to achieve if only he could implement a custom firing rule.
 
 ### Negative Scenario 1
-A researcher wants to simulate a network that has quantities changing, but the quantities are either fractional or possibly negative. As the intent of the project is restricted to the simulation of Petri Networks, this kind of simulation is out of scope because of the very definition of Petri Network. With that being said, it is not hard to clone the project and suspend these restrictions as they are very explicit in the code, one would need to change the schema to allow these values and the validation for the transition rules.
+A researcher in BioInformatics, wants to model the reactions occuring within a cell, each different molecule is a reactant and each transition is a reaction. Molecules are interdependent through reaction networks and it is reasonable to assume, reactions occur randomly. Knowing of Petri Nets, the researcher gets this project and create a code to generate de PNet definition. The thing is, such a definition is huge, when the researcher tries to simulate the petri network, the code gets stuck and each step takes a long time. The problem here is that the current project was not built for such huge simulations and a lot of optimization would be needed, probably in a lower level language or leveraging lower level libraries to achieve this simulation in reasonable time. Besides that, the current code does not take advantage of parallel processing, so GPUs and multiple cores will not help here.
 
 ### Negative Scenario 2
 
@@ -97,12 +95,12 @@ The consistency of the definitions are checked right away in the constructor met
 
 # Anotações reunião de orientação
 'Adicionar rede de petri no publico alvo
-Scnearios: colocar usuarios na trilha de pensamento
 Cenario negativo de uso em larga escala
 Cenario negativo: querer mexer direto no dict dos places
-Contar que todo place precisa começar com p_ e t_
+
 2 tipos de usuarios: pesquisador e dev que vai querer extender o software
 Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. Nessa linha, colocar a filosoia de programação como uma seçao.
 Adicionar guia para extender o código. Adicionar referencaias no guia para o scenario de mrna
 Adicionar seçãoi para quem quer extender o código
-Adicionar info de que a OPN é simplesmente adaptada'
+Contar que todo place precisa começar com p_ e t_
+Adicionar info de que a OPN é simplesmente adaptada e que a classe é mais um wrapper para uma sintaxe mais próxima à
