@@ -87,6 +87,8 @@ The consistency of the definitions are checked right away in the constructor met
 4. In the main.py file, import the json definition to a python dict and pass it to the PNet class builder `PNet(dict_input)`.
 5. Call the PNet `simulate` method with the desired parameters
 6. (Optional) to capture the state of the network at each step, pass in the `simulate` method a handler function to process the state of the network at each step.
+7. (Optional) If you need to run the simulation again, from the same starting state, call the `reset` method.
+8. After you ran the needed simulations, gather the data and use it with your preferred data analysis libraries.
 
 
 # References
