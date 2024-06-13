@@ -68,8 +68,10 @@ The consistency of the definitions are checked right away in the constructor met
 2. (Optional) Create and activate a virtual environment (venv)
 3. Run pip install requirements.txt
 4. Run the tests using the commands:
-4. 1. python -m unittest tests/pnet_tests.py  -v
-4. 2. python -m unittest tests/opnet_tests.py -v
+
+  4.1. python -m unittest tests/pnet_tests.py  -v
+
+  4.2. python -m unittest tests/opnet_tests.py -v
 5. Override the main.py file with your own code.
 
 ## Simulating a vanilla petri network and 
