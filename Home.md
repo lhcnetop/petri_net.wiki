@@ -12,7 +12,7 @@ One feature that I sought to implement and wasn't needed per se, was the convert
 ### Current limitations
 For now, the project has the following limitations
 * Qualitative analysis not implemented
-* Rendering of the simulation no implemented
+* Rendering of the simulation not implemented
 * It is easy now to add new network types, but it currently lacks better practice regarding OOP patterns
 ## Target Audience<a name="targetaudience"></a>
 This project was made for graduate researchers with some level of python programming knowledge.
