@@ -9,11 +9,14 @@ One feature that I sought to implement and wasn't needed per se, was the convert
 * High test coverage: made with testing at each step, not TDD necessarily, but with tests made as part of the dev process, rather than as an afterthought
 * Extensibility of network types: as well as OPNs, many other types of Petri Networks can be easily converted to plain PNs, this should be easy to do.
 * Extensibility of firing rules: to simulate the Petri Network, it is necessary to add some dynamic, either a predefined firing sequence or some rule for choosing the next transition, this should be easy to do as well.
+
 ### Current limitations
 For now, the project has the following limitations
 * Qualitative analysis not implemented
 * Rendering of the simulation not implemented
 * It is easy enough now to add new network types, but it currently lacks better practice regarding OOP patterns
+* The current code did not overly concerned itself with efficiency. Therefore, it is not aimed at very large simulations, though it can run reasonably well for networks with hundreds of places and transitions for thousands of steps.
+
 ## Target Audience<a name="targetaudience"></a>
 This project was made for graduate researchers with a beginner to intermediate level of python programming knowledge.
 ## Scenarios
@@ -77,7 +80,14 @@ The consistency of the definitions are checked right away in the constructor met
 4. Run the tests using the commands: `python -m unittest tests/pnet_tests.py  -v`     `python -m unittest tests/opnet_tests.py -v`
 5. Override the main.py file with your own code.
 
-## Simulating a vanilla petri network and 
+## Simulating a vanilla petri network
+1. Make sure you ran the steps above.
+2. Generate the json for your Petri Network, either manually or programatically. You can use the native python library `import json`. A sample code to generate the json definition of an MRNA network based on the aminoacid chain can be found in [mrna2pnet](https://github.com/lhcnetop/petri_net/blob/main/mrna/mrna2pnet.py).
+3. (Optional) Save the json file for later use.
+4. In the main.py file, import the json definition to a python dict and pass it to the PNet class builder `PNet(dict_input)`.
+5. Call the PNet `simulate` method with the desired parameters
+6. (Optional) to capture the state of the network at each step, pass in the `simulate` method a handler function to process the state of the network at each step.
+
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
