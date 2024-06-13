@@ -17,15 +17,22 @@ For now, the project has the following limitations
 ## Target Audience<a name="targetaudience"></a>
 This project was made for graduate researchers with some level of python programming knowledge.
 ## Scenarios
-### Positive Scenario 1
-A researcher, within the target audience, needs to understand how many tokens there will be in some place in the Petri Network after N steps, given a random rule for firing (each possible transition is equiprobable). The researcher must bu able to extract from the simulation the tokens at each place at each step and the firing sequence to create some charts to help illustrate the findings.
 
-### Positive Scenario 2 (In Progress - needs to add the possibility of creating a custom step)
+### Positive Scenario 1
+We start with the scenario that gave rise to this project. A researcher in bioinformatics is tasked with finding differences in the modelling of mRNA translation as a single reactions vs. a more realistic model separating the initiation, elongation and termination steps, and also as modelling the elongation separating the aminoacylation reactions rather than a single step adding all aminoacids. He already showed that there are possible differences, but given different dynamics these differences may be irrelevant. So he needs to actually simulate these processes given some dynamic, he chooses a simple, yet reasonable random dynamic, such that each reaction/transition that is valid (that is, has the necessary reactants in enough quantity) fires with the same probability. The researcher needs a library that, given a easy to produce description of the network, can simulate it many times with the random firing rule, also, the code must allow for data collection so the findings can be illustrated by charts and statistics. Obviously the code must adhere to the PNet definitions of valid transitions and respect the allowed dynamics in the Petri Network framework.
+
+### Positive Scenario 2
+A researcher, within the target audience, needs to understand how many tokens there will be in some place in the Petri Network after N steps, given a random rule for firing (each valid transition is equiprobable). The researcher must be able to extract from the simulation the tokens at each place at each step and the firing sequence to create some charts to help illustrate the findings.
+
+### Positive Scenario 3 (In Progress - needs to add the possibility of creating a custom step)
 A researcher, within the target audience, has a model that is much easier to understand within the OPN framework and would be easy to achieve if only he could implement a custom firing rule.
 
 ### Negative Scenario 1
+A researcher wants to simulate a network that has quantities changing, but the quantities are either fractional or possibly negative. As the intent of the project is restricted to the simulation of Petri Networks, this kind of simulation is out of scope because of the very definition of Petri Network. With that being said, it is not hard to clone the project and suspend these restrictions as they are very explicit in the code, one would need to change the schema to allow these values and the validation for the transition rules.
 
 ### Negative Scenario 2
+
+
 
 # Technical Documentation
 ## Technical requirements and implementation
