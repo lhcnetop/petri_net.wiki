@@ -28,12 +28,28 @@ A researcher, within the target audience, has a model that is much easier to und
 ### Negative Scenario 2
 
 # Technical Documentation
-## Functional requirements and implementation
+## Technical requirements and implementation
 ### Input
-The PNet receives a dict as input. The dict is validated against a json schema 
+Requirements: 
+* the PNet must receive a python dict with the network structure and initial tokens as input. 
+* the dict must be validated both against a [json schema](https://json-schema.org/) and 
+* the dict must be checked for the consistency of input network definitions (e.g. transitions do not refer to unknown places)
+Implementation: the input implementation is obvious, the class is validated using the [PNetValidator](https://github.com/lhcnetop/petri_net/blob/main/petrinet/pnet_validator.py) class.
 
-* Input: the PNet class must receive a python dict input and validate against a [json schema](https://json-schema.org/) using the [PNetValidator](https://github.com/lhcnetop/petri_net/blob/main/petrinet/pnet_validator.py) class.
-* The input should already contain the initial tokens, as per the json schema.
+### Places and Transitions
+Requirements:
+* firing of a transition can take place only if the transition is valid, that is, the transition does not result in negative tokens in the consumed places. If the invoked transition is invalid, an exception must be raised.
+* the state of the network is given by the tokens in each place. The state of the network must only be changed through firing valid transitions.
+* transitions must consume and produce a positive integer amount of tokens from/for each place
+* transitions can consume tokens without producing any tokens and vice-versa
+* transitions must not refer to unknown places
+
+Implementation:
+The [__step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L55) method has a parameter to check for the validity of the transition. There is current the possibility to bypass this check to avoid redundant checks, as would be the case when running the [random_valid_step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L91) method. Currently, the code does not validate that the places have positive values after the transition was fired, this constitutes a future improvement.
+
+The consistency of the definitions are checked right away in the constructor method.
+
+* TRANSITIONS
 * Transitions: the PNet class must implement a method to simulate a specific fired transition, as well as a method to simply run a random transition. The transition must respect the rule of firing only if all consumed places have the necessary amount of tokens for the transition. Otherwise, it should throw an exception.
 * Internal consistency: when exposing the state of the network, the PNet must not pass a reference to its state, but rather, a deep copy. Thus preventing the user from modifying the PNet internal state without the use of a transition.
 
@@ -44,8 +60,19 @@ The PNet receives a dict as input. The dict is validated against a json schema
 * Customization: the class must allow for the use of a custom transition function, and run the simulation accordingly.
 * The class must provide means for the user to execute a callback function at the end of each step, with access to a copy of the state of the network.
 
-##Implementation of the 
-#Guide
+
+# Guide
+
+## First steps
+1. Clone the repo
+2. (Optional) Create and activate a virtual environment (venv)
+3. Run pip install requirements.txt
+4. Run the tests using the commands: 
+4.1. python -m unittest tests/pnet_tests.py  -v
+4.2. python -m unittest tests/opnet_tests.py -v
+5. Override the main.py file with your own code.
+
+## Simulating a vanilla petri network and 
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
