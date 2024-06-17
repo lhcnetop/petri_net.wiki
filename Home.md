@@ -121,7 +121,7 @@ The [OPNet](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99
 5. Create a wrapper class providing access methods that are significant for your PNet type. As an example, on a OPNet, to access the place value using the composite name of the Sub PNet AND the place name (as in the method [get_adapted_pnet_place_name](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/object_petrinet/opnet2pnet.py#L63)) would be weird, so it is preferrable to write a method to access the tokens in a place that is clearer for the type you intend to implement as you can find in the method [get_place_tokens](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/object_petrinet/opnet.py#L12).
 6. If it requires an adaptation in the dynamic you can create a function and use the [custom_valid_step](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L105) to run it.
 
-##What to contribute?
+## What to contribute?
 If you would like to contribute, but do not have a specific new feature in mind, check the [Issues](https://github.com/lhcnetop/petri_net/issues) and [Projects](https://github.com/lhcnetop/petri_net/projects?query=is%3Aopen) pages.
 
 
