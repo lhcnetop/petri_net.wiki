@@ -17,7 +17,7 @@ For now, the project has the following limitations
 * It is easy enough now to add new network types, but it currently lacks better practice regarding OOP patterns
 * The current code did not overly concerned itself with efficiency. Therefore, it is not aimed at very large simulations, though it can run reasonably well for networks with hundreds of places and transitions for thousands of steps.
 
-## Target Audience<a name="targetaudience"></a>
+## Target Audience<a id="targetaudience"></a>
 This project was made for graduate researchers that use or need to use Petri Networks as a modelling framework for their work. It is assumed the researcher has a beginner to intermediate skill level in python programming.
 
 ## Scenarios
@@ -36,8 +36,8 @@ A student had an idea to use this project to model and simulate a Petri Net. Whe
 
 
 
-# Technical Documentation</a id='tech_docs'>
-## Code philosophy
+# Technical Documentation<a id='tech_docs'></a>
+## Code philosophy<a id='code_philosophy'></a>
 This project was developed with a few 'philosophies' in mind:
 - [OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) is a good way to organize and compose code
 - Remember [SOLID](https://en.wikipedia.org/wiki/SOLID) as much as possible
@@ -102,7 +102,7 @@ The consistency of the definitions are checked right away in the constructor met
 # How to extend
 Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
 - Read the [project description](#project_description) and make sure what you want to add is within scope.
-- Read the (technical documentation)[#tech_docs], specially the [code philosophy section](#code_philosophy)
+- Read the (technical documentation)[#tech_docs], specially the [code philosophy](#code_philosophy) section
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
