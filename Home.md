@@ -100,9 +100,23 @@ The consistency of the definitions are checked right away in the constructor met
 8. After you ran the needed simulations, gather the data and use it with your preferred data analysis libraries.
 
 # How to extend
+## Process
 Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
-- Read the [project description](#project_description) and make sure what you want to add is within scope.
-- Read the [technical documentation](#tech_docs), specially the [code philosophy](#code_philosophy) section
+1. Read the [project description](#project_description) and make sure what you want to add is within scope.
+2. Read the [technical documentation](#tech_docs), specially the [code philosophy](#code_philosophy) section
+3. Remember to isolate the changes if you would like to add a lot of functionality. Break it into smaller functional blocks whenever possible.
+4. Create a branch for your development, name it properly with the functionality you want to implement.
+5. Make sure to implement the code you need adhering to these principles
+6. Remember to implement tests to your code and add them to the test suite
+7. Create the pull request
+8. Interact with the maintainers to sort any unfulfilled requirements, if you followed this guide, there won't probably be any issues and the pull request will be merged.
+
+## How to create another PNet class
+1. Create a folder for your new PNet type.
+2. Decide if your special PNet can be represented by a vanilla PNet with some adaptation.
+3. Decide if the adaptation is in the dynamic or the description
+4. If it requires an adaptation in the description, create the json schema with the desired syntax for describing the special PNet, then create an adapter responsible for validating your special PNet description and outputting an equivalent vanilla PNet valid description (test it against the PNet Validator)
+PENDENTE CONTINUAR
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
@@ -116,7 +130,7 @@ Anyone is more than welcome to extend the current code, but it is important to a
 2 tipos de usuarios: pesquisador e dev que vai querer extender o software
 ------ OK Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. 
 ------ OK Nessa linha, colocar a filosoia de programação como uma seçao.
-Adicionar guia para extender o código. Adicionar referencaias no guia para o scenario de mrna
-Adicionar seçãoi para quem quer extender o código
+------ OK Adicionar guia/seção para extender o código. 
+Adicionar referencaias no guia para o scenario de mrna
 Contar que todo place precisa começar com p_ e t_
 Adicionar info de que a OPN é simplesmente adaptada e que a classe é mais um wrapper para uma sintaxe mais próxima à
