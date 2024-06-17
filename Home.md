@@ -1,8 +1,8 @@
 # Python Petri Nets analysis and simulation
 ## Project description <a id="project_description"></a>
 ### Scope
-The project started with a perception of scarctity of oss specifically available for simulating and analyzing Petri Networks. The packages found were either proprietary, used a lot of legacy software or came with several other unwanted functionalities. Looking at the rich literature of Petri Networks and the simplicity of the idea, this felt like a gap that should be filled (also, I needed something that would be easy to tweak and play around for my research).
-One feature that I sought to implement and wasn't needed per se, was the convertion between OPNs (**O**bject **P**etri **N**ets) and common PNs (**P**etri **N**ets). This was specific to my research as I was modelling things as OPNs, but would like to use the qualitative analysis techniques of PNs, so I needed something to convert them.
+The project started with a perception of scarctity of OSS available for simulating and analyzing Petri Networks. The packages found were either proprietary, used a lot of legacy software or came with several other unwanted functionalities. Looking at the rich literature of Petri Networks and the simplicity of the idea, this felt like a gap that should be filled (also, I needed something that would be easy to tweak and play around for my research).
+One feature that I sought to implement and wasn't needed per se, was the convertion between OPNs (**O**bject **P**etri **N**etworks) and common PNs (**P**etri **N**etworks). This was specific to my research as I was modelling things as OPNs, but would like to use the qualitative analysis techniques of PNs, so I needed something to convert them.
 ### Goals
 * Simplicity: to provide a simple means to simulate and analyze Petri Networks<sup>[1](#petrinets)</sup>
  and Object Petri Networks<sup>[2](#objectpetrinets)</sup>.
@@ -64,21 +64,22 @@ Requirements:
 * transitions must not refer to unknown places
 
 Implementation:
-The [__step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L55) method has a parameter to check for the validity of the transition. There is current the possibility to bypass this check to avoid redundant checks, as would be the case when running the [random_valid_step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L91) method. Currently, the code does not validate that the places have positive values after the transition was fired, this constitutes a future improvement.
+The [__step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L55) method has a parameter to check for the validity of the transition. There is current the possibility to bypass this check to avoid redundant checks, as would be the case when running the [random_valid_step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L91) method. Currently, the code does not validate that the places have positive values after the transition was fired, this constitutes a future improvement and can be found on issue [#2](https://github.com/lhcnetop/petri_net/issues/2).
 
-The consistency of the definitions are checked right away in the constructor method.
+The consistency of the definitions are checked right away in the constructor method. The consistency of the state is maintained during the simulation as only the [__step](https://github.com/lhcnetop/petri_net/blob/01d95c711a1caea93d23533f70b522735d8e2670/petrinet/pnet.py#L55) method can modify the internal dict (as this is python, this is not 100% true, but the exposed methods to access the dict expose only a copy of the dict).
 
-* TRANSITIONS
-* Transitions: the PNet class must implement a method to simulate a specific fired transition, as well as a method to simply run a random transition. The transition must respect the rule of firing only if all consumed places have the necessary amount of tokens for the transition. Otherwise, it should throw an exception.
-* Internal consistency: when exposing the state of the network, the PNet must not pass a reference to its state, but rather, a deep copy. Thus preventing the user from modifying the PNet internal state without the use of a transition.
-
-### Usability requirements
-* Data: the class must provide functionality for the user to access the state of the net at each epoch, as well as the firing sequence.
+### Usability
+Requirements:
 * Simulations: the class must provide a simple function to simulate several steps with some transition firing function.
+* Data: the class must provide functionality for the user to access the state of the net at each epoch, as well as the firing sequence.
 * Repeated use: the class must allow for an easy way to reset the PNet to its original state, that is, before any transition was fired.
 * Customization: the class must allow for the use of a custom transition function, and run the simulation accordingly.
-* The class must provide means for the user to execute a callback function at the end of each step, with access to a copy of the state of the network.
 
+Implementation:
+* The <a id='simulate_method'></a>[simulate](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L140) method allows for easy simulation. 
+* In the [simulate](#simulate_method), the handler parameter allows the user to access a copy of the PNet state at each epoch as well as the firing sequence up until that point, allowing for easy manipulation and accumulation of simulation data for further processing. 
+* The [reset](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L19) method allows for easy reuse of the same network definition, without the need to instantiate a new object.
+* The [custom_valid_step](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L105) allows the user to implement different step logic while maintaining step consistency.
 
 # Usage Guide
 
@@ -128,16 +129,3 @@ If you would like to contribute, but do not have a specific new feature in mind,
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
 2.  <a name="objectpetrinets"></a>Valk, Rüdiger. (2004). <a href="https://www.researchgate.net/publication/225899646_Object_Petri_Nets">Object Petri Nets</a>. 10.1007/978-3-540-27755-2_23. 
-
-# Anotações reunião de orientação
------- OK 'Adicionar rede de petri no publico alvo
------- OK Cenario negativo de uso em larga escala
------- OK Cenario negativo: querer mexer direto no dict dos places
-
-2 tipos de usuarios: pesquisador e dev que vai querer extender o software
------- OK Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. 
------- OK Nessa linha, colocar a filosoia de programação como uma seçao.
------- OK Adicionar guia/seção para extender o código. 
-Adicionar referencaias no guia para o scenario de mrna
-Contar que todo place precisa começar com p_ e t_ Contado em issue
-Adicionar info de que a OPN é simplesmente adaptada e que a classe é mais um wrapper para uma sintaxe mais próxima à
