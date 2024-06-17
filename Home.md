@@ -1,7 +1,7 @@
 # Python Petri Nets analysis and simulation
 ## Project description <a id="project_description"></a>
 ### Scope
-The project started with a perception of scarcity of OSS available for simulating and analyzing Petri Networks. The packages found were either proprietary, used a lot of legacy software or came with several other unwanted functionalities. Looking at the rich literature of Petri Networks and the simplicity of the idea, this felt like a gap that should be filled (also, I needed something that would be easy to tweak and play around for my research).
+The project started with a perception of scarcity of OSS available for simulating and analyzing Petri Networks, specially using python. The packages found were either proprietary, used a lot of legacy software or came with several other unwanted functionalities. Looking at the rich literature of Petri Networks and the simplicity of the idea, this felt like a gap that should be filled (also, I needed something that would be easy to tweak and play around for my research).
 One feature that I sought to implement and wasn't needed per se, was the convertion between OPNs (**O**bject **P**etri **N**etworks) and common PNs (**P**etri **N**etworks). This was specific to my research as I was modelling things as OPNs, but would like to use the qualitative analysis techniques of PNs, so I needed something to convert them.
 ### Goals
 * Simplicity: to provide a simple means to simulate and analyze Petri Networks<sup>[1](#petrinets)</sup>
