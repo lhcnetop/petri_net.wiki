@@ -102,7 +102,7 @@ The consistency of the definitions are checked right away in the constructor met
 # How to extend
 Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
 - Read the [project description](#project_description) and make sure what you want to add is within scope.
-- Read the (technical documentation)[#tech_docs], specially the [code philosophy](#code_philosophy) section
+- Read the [technical documentation](#tech_docs), specially the [code philosophy](#code_philosophy) section
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
