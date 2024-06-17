@@ -29,7 +29,7 @@ A researcher in software architecture, modeled a software architecture using mic
 
 
 ### Negative Scenario 1
-A researcher in BioInformatics, wants to model the reactions occuring within a cell, each different molecule is a reactant and each transition is a reaction. Molecules are interdependent through reaction networks and it is reasonable to assume, reactions occur randomly. Knowing of Petri Nets, the researcher gets this project and create a code to generate de PNet definition. The thing is, such a definition is huge, when the researcher tries to simulate the petri network, the code gets stuck and each step takes a long time. The problem here is that the current project was not built for such huge simulations and a lot of optimization would be needed, probably in a lower level language or leveraging lower level libraries to achieve this simulation in reasonable time. Besides that, the current code does not take advantage of parallel processing, so GPUs and multiple cores will not help here. This is one of possible improvements to the current project.
+A researcher in BioInformatics, wants to model the reactions occuring within a cell, each different molecule is a reactant and each transition is a reaction. Molecules are interdependent through reaction networks and it is reasonable to assume, reactions occur randomly. Knowing of Petri Nets, the researcher finds this project and creates a code to generate de PNet definition. The thing is, the definition is huge, when the researcher tries to simulate the petri network, the code gets stuck and each step takes a long time. The problem here is that the current project was not built for such huge simulations and a lot of optimization would be needed, probably in a lower level language or leveraging lower level libraries to achieve this simulation in reasonable time. Besides that, the current code does not take advantage of parallel processing, so GPUs and multiple cores will not help here. (This also constitutes one of possible improvements to the current project).
 
 ### Negative Scenario 2
 A student had an idea to use this project to model and simulate a Petri Net. When running modelling the network, the student overlooked a transition and realized that he would need to have a "weird" transition, and therefore he decided to use the [handler](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L140) parameter to look at the last transition fired and modify the places dict directly. He wrote the code and ran the simulation, only to find that the results were the same as he had before. What happened here is that the methods available to check the state of places in the PNet class, expose only a copy of dict, specifically to prevent silly mistakes when manipulating the dict. To achieve his goal, the student would need to change the code in the class to pass the dict by reference, therefore being able to modify the dict directly used by the PNet class for the simulation.
@@ -37,6 +37,13 @@ A student had an idea to use this project to model and simulate a Petri Net. Whe
 
 
 # Technical Documentation
+## Code philosophy
+This project was developed with a few 'philosophies' in mind:
+- [OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) is a good way to organize and compose code
+- Remember [SOLID](https://en.wikipedia.org/wiki/SOLID) as much as possible
+- A long class or variable name needs to be as short as possible and as descriptive as possible. When in doubt, choose clarity.
+- Comments should be there only to explain the why or explain some unintuitive choice, the what and how should be clear from variables and methods names'. With that being said, code doc is helpful and constitutes a future improvement
+
 ## Technical requirements and implementation
 ### Input
 Requirements: 
@@ -95,9 +102,9 @@ The consistency of the definitions are checked right away in the constructor met
 2.  <a name="objectpetrinets"></a>Valk, Rüdiger. (2004). <a href="https://www.researchgate.net/publication/225899646_Object_Petri_Nets">Object Petri Nets</a>. 10.1007/978-3-540-27755-2_23. 
 
 # Anotações reunião de orientação
-'Adicionar rede de petri no publico alvo
-Cenario negativo de uso em larga escala
-Cenario negativo: querer mexer direto no dict dos places
+------ OK 'Adicionar rede de petri no publico alvo
+------ OK Cenario negativo de uso em larga escala
+------ OK Cenario negativo: querer mexer direto no dict dos places
 
 2 tipos de usuarios: pesquisador e dev que vai querer extender o software
 Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. Nessa linha, colocar a filosoia de programação como uma seçao.
