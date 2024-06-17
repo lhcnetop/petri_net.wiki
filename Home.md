@@ -1,5 +1,5 @@
 # Python Petri Nets analysis and simulation
-## Project description
+## Project description <a id="project_description"></a>
 ### Scope
 The project started with a perception of scarctity of oss specifically available for simulating and analyzing Petri Networks. The packages found were either proprietary, used a lot of legacy software or came with several other unwanted functionalities. Looking at the rich literature of Petri Networks and the simplicity of the idea, this felt like a gap that should be filled (also, I needed something that would be easy to tweak and play around for my research).
 One feature that I sought to implement and wasn't needed per se, was the convertion between OPNs (**O**bject **P**etri **N**ets) and common PNs (**P**etri **N**ets). This was specific to my research as I was modelling things as OPNs, but would like to use the qualitative analysis techniques of PNs, so I needed something to convert them.
@@ -41,8 +41,11 @@ A student had an idea to use this project to model and simulate a Petri Net. Whe
 This project was developed with a few 'philosophies' in mind:
 - [OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) is a good way to organize and compose code
 - Remember [SOLID](https://en.wikipedia.org/wiki/SOLID) as much as possible
-- A long class or variable name needs to be as short as possible and as descriptive as possible. When in doubt, choose clarity.
-- Comments should be there only to explain the why or explain some unintuitive choice, the what and how should be clear from variables and methods names'. With that being said, code doc is helpful and constitutes a future improvement
+- A class, variable or method name needs to be as descriptive as possible and as concise as possible. When in doubt, opt for clarity rather than conciseness.
+- Comments should be there only to explain the why or explain some unintuitive choice, the what and how should be clear from variables and methods names'. With that being said, code doc is helpful and constitutes a future improvement. Some good thoughts regarding comments that are aligned with the project philosophy can be found [here](https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/)
+
+## Classes
+The class diagram will be omitted as it is quite simple and clear from the folder structure of the project.
 
 ## Technical requirements and implementation
 ### Input
@@ -77,7 +80,7 @@ The consistency of the definitions are checked right away in the constructor met
 * The class must provide means for the user to execute a callback function at the end of each step, with access to a copy of the state of the network.
 
 
-# Guide
+# Usage Guide
 
 ## First steps
 1. Clone the repo
@@ -96,6 +99,9 @@ The consistency of the definitions are checked right away in the constructor met
 7. (Optional) If you need to run the simulation again, from the same starting state, call the `reset` method.
 8. After you ran the needed simulations, gather the data and use it with your preferred data analysis libraries.
 
+# How to extend
+Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
+- Read the [goals](#project_description)
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
@@ -107,7 +113,8 @@ The consistency of the definitions are checked right away in the constructor met
 ------ OK Cenario negativo: querer mexer direto no dict dos places
 
 2 tipos de usuarios: pesquisador e dev que vai querer extender o software
-Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. Nessa linha, colocar a filosoia de programação como uma seçao.
+------ OK Dizer que o diagrama de classes é simples, pra caso alguem chegue pra extender pelo menos entenda que não foi esquecido. 
+------ OK Nessa linha, colocar a filosoia de programação como uma seçao.
 Adicionar guia para extender o código. Adicionar referencaias no guia para o scenario de mrna
 Adicionar seçãoi para quem quer extender o código
 Contar que todo place precisa começar com p_ e t_
