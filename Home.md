@@ -36,7 +36,7 @@ A student had an idea to use this project to model and simulate a Petri Net. Whe
 
 
 
-# Technical Documentation
+# Technical Documentation</a id='tech_docs'>
 ## Code philosophy
 This project was developed with a few 'philosophies' in mind:
 - [OOP](https://en.wikipedia.org/wiki/Object-oriented_programming) is a good way to organize and compose code
@@ -101,7 +101,8 @@ The consistency of the definitions are checked right away in the constructor met
 
 # How to extend
 Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
-- Read the [goals](#project_description)
+- Read the [project description](#project_description) and make sure what you want to add is within scope.
+- Read the (technical documentation)[#tech_docs], specially the [code philosophy section](#code_philosophy)
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
