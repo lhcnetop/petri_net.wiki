@@ -100,6 +100,8 @@ Implementation:
 7. (Optional) If you need to run the simulation again, from the same starting state, call the `reset` method.
 8. After you ran the needed simulations, gather the data and use it with your preferred data analysis libraries.
 
+The use case for mRNA is currently located in the [dummy_mrna](https://github.com/lhcnetop/petri_net/tree/72dcdfa9ce82629a769d31a2b10fa5435155b402/dummy_mrna) folder.
+
 # How to extend
 ## Process
 Anyone is more than welcome to extend the current code, but it is important to adhere to certain principals:
