@@ -112,11 +112,18 @@ Anyone is more than welcome to extend the current code, but it is important to a
 8. Interact with the maintainers to sort any unfulfilled requirements, if you followed this guide, there won't probably be any issues and the pull request will be merged.
 
 ## How to create another PNet class
+The [OPNet](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/object_petrinet/opnet.py) was developed in this fashion.
 1. Create a folder for your new PNet type.
 2. Decide if your special PNet can be represented by a vanilla PNet with some adaptation.
 3. Decide if the adaptation is in the dynamic or the description
 4. If it requires an adaptation in the description, create the json schema with the desired syntax for describing the special PNet, then create an adapter responsible for validating your special PNet description and outputting an equivalent vanilla PNet valid description (test it against the PNet Validator)
-PENDENTE CONTINUAR
+5. Create a wrapper class providing access methods that are significant for your PNet type. As an example, on a OPNet, to access the place value using the composite name of the Sub PNet AND the place name (as in the method [get_adapted_pnet_place_name](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/object_petrinet/opnet2pnet.py#L63)) would be weird, so it is preferrable to write a method to access the tokens in a place that is clearer for the type you intend to implement as you can find in the method [get_place_tokens](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/object_petrinet/opnet.py#L12).
+6. If it requires an adaptation in the dynamic you can create a function and use the [custom_valid_step](https://github.com/lhcnetop/petri_net/blob/626eab51a6cdae1b8f84a6e99b824619921413e2/petrinet/pnet.py#L105) to run it.
+
+##What to contribute?
+If you would like to contribute, but do not have a specific new feature in mind, check the [Issues](https://github.com/lhcnetop/petri_net/issues) and [Projects](https://github.com/lhcnetop/petri_net/projects?query=is%3Aopen) pages.
+
+
 
 # References
 1.  <a name="petrinets"></a>Carl Adam Petri and Wolfgang Reisig (2008) <a href="http://www.scholarpedia.org/article/Petri_net">Petri net</a>. <a href="http://www.scholarpedia.org/">Scholarpedia</a>, 3(4):6477.
@@ -132,5 +139,5 @@ PENDENTE CONTINUAR
 ------ OK Nessa linha, colocar a filosoia de programação como uma seçao.
 ------ OK Adicionar guia/seção para extender o código. 
 Adicionar referencaias no guia para o scenario de mrna
-Contar que todo place precisa começar com p_ e t_
+Contar que todo place precisa começar com p_ e t_ Contado em issue
 Adicionar info de que a OPN é simplesmente adaptada e que a classe é mais um wrapper para uma sintaxe mais próxima à
